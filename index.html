@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kanban Board</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="page-header">
+        <p class="eyebrow">Supabase Kanban</p>
+        <h1>팀 없이도 바로 쓰는 개인 칸반 보드</h1>
+        <p class="page-description">
+          Google, GitHub, 이메일로 로그인하고 작업 카드를 저장하세요.
+        </p>
+        <p class="sync-status" id="sync-status">앱 설정과 세션을 확인하는 중입니다.</p>
+      </header>
+
+      <section class="auth-shell" id="auth-shell">
+        <div class="auth-switcher" role="tablist" aria-label="인증 화면 전환">
+          <button
+            type="button"
+            class="auth-switch is-active"
+            id="show-login-button"
+            data-auth-mode="login"
+            aria-selected="true"
+          >
+            로그인
+          </button>
+          <button
+            type="button"
+            class="auth-switch"
+            id="show-signup-button"
+            data-auth-mode="signup"
+            aria-selected="false"
+          >
+            회원가입
+          </button>
+        </div>
+
+        <section class="auth-panel" id="login-panel" data-auth-panel="login">
+          <div class="auth-copy">
+            <h2>로그인</h2>
+            <p>로그인한 사용자만 자신의 칸반 보드를 볼 수 있습니다.</p>
+          </div>
+          <div class="social-actions">
+            <button
+              type="button"
+              class="social-button google-button"
+              id="google-login-button"
+            >
+              Google로 로그인
+            </button>
+            <button
+              type="button"
+              class="social-button github-button"
+              id="github-login-button"
+            >
+              GitHub로 로그인
+            </button>
+          </div>
+          <p class="auth-divider" aria-hidden="true">또는 이메일로 로그인</p>
+          <form class="auth-form" id="login-form">
+            <label class="sr-only" for="login-email">이메일</label>
+            <input
+              id="login-email"
+              name="email"
+              type="email"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            />
+            <label class="sr-only" for="login-password">비밀번호</label>
+            <input
+              id="login-password"
+              name="password"
+              type="password"
+              placeholder="비밀번호"
+              autocomplete="current-password"
+              required
+            />
+            <button type="submit" class="primary-button">이메일 로그인</button>
+          </form>
+        </section>
+
+        <section
+          class="auth-panel"
+          id="signup-panel"
+          data-auth-panel="signup"
+          hidden
+        >
+          <div class="auth-copy">
+            <h2>회원가입</h2>
+            <p>회원가입 후 이메일 인증을 완료하면 칸반 보드를 사용할 수 있습니다.</p>
+          </div>
+          <div class="social-actions">
+            <button
+              type="button"
+              class="social-button google-button"
+              id="google-signup-button"
+            >
+              Google로 시작하기
+            </button>
+            <button
+              type="button"
+              class="social-button github-button"
+              id="github-signup-button"
+            >
+              GitHub로 시작하기
+            </button>
+          </div>
+          <p class="auth-divider" aria-hidden="true">또는 이메일로 회원가입</p>
+          <form class="auth-form" id="signup-form">
+            <label class="sr-only" for="signup-email">이메일</label>
+            <input
+              id="signup-email"
+              name="email"
+              type="email"
+              placeholder="name@example.com"
+              autocomplete="email"
+              required
+            />
+            <label class="sr-only" for="signup-password">비밀번호</label>
+            <input
+              id="signup-password"
+              name="password"
+              type="password"
+              placeholder="8자 이상 비밀번호"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+            <label class="sr-only" for="signup-password-confirm">비밀번호 확인</label>
+            <input
+              id="signup-password-confirm"
+              name="passwordConfirm"
+              type="password"
+              placeholder="비밀번호 확인"
+              autocomplete="new-password"
+              minlength="8"
+              required
+            />
+            <button type="submit" class="primary-button">이메일 회원가입</button>
+          </form>
+        </section>
+
+        <p class="auth-status" id="auth-status">로그인이 필요합니다.</p>
+      </section>
+
+      <section class="session-bar" id="session-bar" hidden>
+        <div>
+          <p class="session-label">로그인 계정</p>
+          <p class="session-email" id="session-email"></p>
+        </div>
+        <button type="button" class="secondary-button" id="logout-button">
+          로그아웃
+        </button>
+      </section>
+
+      <section class="board-shell" id="board-shell" hidden>
+        <section class="board" aria-label="칸반 보드">
+          <article class="kanban-column" data-column="to-do">
+            <header class="column-header">
+              <div>
+                <p class="column-kicker">Queue</p>
+                <h2>To-do</h2>
+              </div>
+              <span class="card-count" data-count-for="to-do">0</span>
+            </header>
+            <form class="add-card-form" data-add-card-form data-column="to-do">
+              <label class="sr-only" for="title-to-do">To-do 카드 제목</label>
+              <input
+                id="title-to-do"
+                class="card-input"
+                name="title"
+                type="text"
+                maxlength="60"
+                placeholder="새 카드 제목"
+                required
+              />
+              <label class="sr-only" for="description-to-do">To-do 카드 설명</label>
+              <textarea
+                id="description-to-do"
+                class="card-textarea"
+                name="description"
+                rows="3"
+                maxlength="140"
+                placeholder="간단한 설명"
+              ></textarea>
+              <button class="add-card-button" type="submit">카드 추가</button>
+            </form>
+            <div
+              class="card-list"
+              data-card-list
+              data-column="to-do"
+              aria-label="To-do 카드 목록"
+            ></div>
+          </article>
+
+          <article class="kanban-column" data-column="in-progress">
+            <header class="column-header">
+              <div>
+                <p class="column-kicker">Active</p>
+                <h2>In Progress</h2>
+              </div>
+              <span class="card-count" data-count-for="in-progress">0</span>
+            </header>
+            <form class="add-card-form" data-add-card-form data-column="in-progress">
+              <label class="sr-only" for="title-in-progress">In Progress 카드 제목</label>
+              <input
+                id="title-in-progress"
+                class="card-input"
+                name="title"
+                type="text"
+                maxlength="60"
+                placeholder="새 카드 제목"
+                required
+              />
+              <label class="sr-only" for="description-in-progress">In Progress 카드 설명</label>
+              <textarea
+                id="description-in-progress"
+                class="card-textarea"
+                name="description"
+                rows="3"
+                maxlength="140"
+                placeholder="간단한 설명"
+              ></textarea>
+              <button class="add-card-button" type="submit">카드 추가</button>
+            </form>
+            <div
+              class="card-list"
+              data-card-list
+              data-column="in-progress"
+              aria-label="In Progress 카드 목록"
+            ></div>
+          </article>
+
+          <article class="kanban-column" data-column="done">
+            <header class="column-header">
+              <div>
+                <p class="column-kicker">Completed</p>
+                <h2>Done</h2>
+              </div>
+              <span class="card-count" data-count-for="done">0</span>
+            </header>
+            <form class="add-card-form" data-add-card-form data-column="done">
+              <label class="sr-only" for="title-done">Done 카드 제목</label>
+              <input
+                id="title-done"
+                class="card-input"
+                name="title"
+                type="text"
+                maxlength="60"
+                placeholder="새 카드 제목"
+                required
+              />
+              <label class="sr-only" for="description-done">Done 카드 설명</label>
+              <textarea
+                id="description-done"
+                class="card-textarea"
+                name="description"
+                rows="3"
+                maxlength="140"
+                placeholder="간단한 설명"
+              ></textarea>
+              <button class="add-card-button" type="submit">카드 추가</button>
+            </form>
+            <div
+              class="card-list"
+              data-card-list
+              data-column="done"
+              aria-label="Done 카드 목록"
+            ></div>
+          </article>
+        </section>
+      </section>
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-config.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
