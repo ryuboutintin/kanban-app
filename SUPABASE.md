@@ -28,8 +28,8 @@ window.KANBAN_CONFIG = {
 ## 4. URL Configuration
 - `Authentication > URL Configuration`에서 `Site URL`과 `Redirect URLs`를 등록한다.
 - 최소 등록 대상
-  - 로컬: `http://localhost:8000`
-  - 배포: `https://<github-username>.github.io/<repo>/ryuboutintin/day03/kanban/`
+  - 로컬: `http://localhost:8001`
+  - 배포: `https://ryuboutintin.github.io/kanban-app/`
 
 참고:
 - Supabase는 `redirectTo` URL이 허용 목록에 있어야 OAuth와 이메일 인증 리다이렉트를 허용한다.

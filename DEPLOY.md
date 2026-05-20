@@ -18,17 +18,17 @@
 ## 3. 로컬 검증
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8001
 ```
 
-- 브라우저에서 `http://localhost:8000` 접속
+- 브라우저에서 `http://localhost:8001` 접속
 - 회원가입, 로그인, 로그아웃, 카드 추가/삭제/이동 확인
 
 ## 4. GitHub Pages 배포
 - 저장소 `main` 브랜치에 변경사항을 푸시한다.
 - GitHub Pages용 Actions workflow가 실행되도록 설정한다.
-- 배포 대상 디렉터리는 `src/exercise/ryuboutintin/day03/kanban`이다.
-- 배포 결과 URL 경로는 `/<repo>/ryuboutintin/day03/kanban/` 형태가 된다.
+- 배포 대상 디렉터리는 저장소 루트다.
+- 배포 결과 URL은 `https://ryuboutintin.github.io/kanban-app/` 형태가 된다.
 
 ## 5. 배포 후 확인
 - 비로그인 상태에서 인증 화면이 먼저 보이는지
